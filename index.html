@@ -312,55 +312,25 @@
             box-shadow: 0 4px 14px rgba(61,64,91,0.25);
         }
         .hkd-summary-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #F2CC8F;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            font-size: 0.85rem; font-weight: 700; color: #F2CC8F; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 6px;
         }
         .hkd-summary-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.82rem;
-            padding: 5px 0;
-            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.82rem; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.2);
         }
-        .hkd-summary-row:last-of-type {
-            border-bottom: none;
-        }
-        .hkd-summary-row .label {
-            color: #E8F0FA;
-        }
-        .hkd-summary-row .value {
-            font-weight: 700;
-            color: #fff;
-        }
-        .hkd-summary-row .value small {
-            font-weight: 400;
-            color: #B5C7E0;
-            font-size: 0.7rem;
-            margin-left: 4px;
-        }
+        .hkd-summary-row:last-of-type { border-bottom: none; }
+        .hkd-summary-row .label { color: #E8F0FA; }
+        .hkd-summary-row .value { font-weight: 700; color: #fff; }
+        .hkd-summary-row .value small { font-weight: 400; color: #B5C7E0; font-size: 0.7rem; margin-left: 4px; }
         .hkd-summary-total {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding-top: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 10px; padding-top: 10px;
             border-top: 2px solid rgba(242,204,143,0.6);
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-size: 0.95rem; font-weight: 700;
         }
-        .hkd-summary-total .total-label {
-            color: #F2CC8F;
-        }
-        .hkd-summary-total .total-value {
-            font-size: 1.3rem;
-            color: #FFE9A8;
-        }
+        .hkd-summary-total .total-label { color: #F2CC8F; }
+        .hkd-summary-total .total-value { font-size: 1.3rem; color: #FFE9A8; }
 
         .btn-group-action { display: flex; gap: 8px; margin-top: 8px; }
         .btn-whatsapp {
@@ -424,18 +394,9 @@
         .empty-state { text-align: center; padding: 20px 0; color: #B5A89A; font-size: 0.85rem; }
 
         .btn-clear-all {
-            display: block;
-            width: 100%;
-            margin-top: 10px;
-            padding: 9px;
-            border-radius: 20px;
-            border: 1.5px solid #E74C3C;
-            background: #fff;
-            color: #E74C3C;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.15s;
+            display: block; width: 100%; margin-top: 10px; padding: 9px;
+            border-radius: 20px; border: 1.5px solid #E74C3C; background: #fff;
+            color: #E74C3C; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.15s;
         }
         .btn-clear-all:active { background: #FDEDEC; }
 
@@ -605,91 +566,97 @@
             </div>
         </div>
 
-        <!-- 3. 結算總覽 -->
-        <div class="bill-card">
-            <h3>
-                <span>📊 結算總覽</span>
-                <span>
-                    <span class="status-dot online" id="statusDot"></span>
-                    <span class="status-label" id="statusLabel">連線中</span>
-                </span>
-            </h3>
-
-            <div class="currency-settlement-block hkd-block open" id="hkdBlock">
-                <div class="accordion-header" onclick="toggleAccordion('hkdBlock')">
-                    <h4>🇭🇰 港幣 (HKD) <span class="arrow-icon">▼</span></h4>
-                    <div class="total-summary">待結算: <strong id="totalSpendHKD" style="color:#3D405B;">HK$0.00</strong></div>
-                </div>
-                <div class="accordion-body">
-                    <ul class="settlement-list" id="settlementListHKD">
-                        <li style="color:#B5A89A; text-align:center;">未有 HKD 帳單</li>
-                    </ul>
-                    <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（HKD 待結）：</div>
-                    <div class="member-spend-grid" id="memberSpendHKD"></div>
-                </div>
+        <!-- 3. 結算總覽（可收合卡片） -->
+        <div class="bill-card collapsible-card open" id="settlementCard">
+            <div class="card-header" onclick="toggleCard('settlementCard')">
+                <h3>
+                    <span>📊 結算總覽</span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                        <span class="status-dot online" id="statusDot"></span>
+                        <span class="status-label" id="statusLabel">連線中</span>
+                        <span class="card-toggle-icon">▼</span>
+                    </span>
+                </h3>
             </div>
+            <div class="card-body">
 
-            <div class="currency-settlement-block cny-block" id="cnyBlock">
-                <div class="accordion-header" onclick="toggleAccordion('cnyBlock')">
-                    <h4>🇨🇳 人民幣 (CNY) <span class="arrow-icon">▼</span></h4>
-                    <div class="total-summary">待結算: <strong id="totalSpendCNY" style="color:#E07A5F;">¥0.00</strong></div>
-                </div>
-                <div class="accordion-body">
-                    <div class="rate-config-row" style="background:#FFFBF5;border-radius:10px;padding:6px 10px;margin-bottom:8px;">
-                        <span>💱 1 CNY = <strong id="cnyRateLabel">1.08</strong> HKD（即時套用）</span>
-                        <span id="cnyToHkdTotal" style="font-weight:700;color:#3D405B;">≈ HK$0.00</span>
+                <div class="currency-settlement-block hkd-block open" id="hkdBlock">
+                    <div class="accordion-header" onclick="toggleAccordion('hkdBlock')">
+                        <h4>🇭🇰 港幣 (HKD) <span class="arrow-icon">▼</span></h4>
+                        <div class="total-summary">待結算: <strong id="totalSpendHKD" style="color:#3D405B;">HK$0.00</strong></div>
                     </div>
-                    <ul class="settlement-list" id="settlementListCNY">
-                        <li style="color:#B5A89A; text-align:center;">未有 CNY 帳單</li>
-                    </ul>
-                    <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（CNY 待結）：</div>
-                    <div class="member-spend-grid" id="memberSpendCNY"></div>
-                </div>
-            </div>
-
-            <div class="currency-settlement-block krw-block" id="krwBlock">
-                <div class="accordion-header" onclick="toggleAccordion('krwBlock')">
-                    <h4>🇰🇷 韓圜 (KRW) <span class="arrow-icon">▼</span></h4>
-                    <div class="total-summary">待結算: <strong id="totalSpendKRW" style="color:#6096BA;">₩0</strong></div>
-                </div>
-                <div class="accordion-body">
-                    <div class="rate-config-row" style="background:#F0F4F8;border-radius:10px;padding:6px 10px;margin-bottom:8px;">
-                        <span>💱 1 KRW = <strong id="krwRateLabel">0.0058</strong> HKD（即時套用）</span>
-                        <span id="krwToHkdTotal" style="font-weight:700;color:#3D405B;">≈ HK$0.00</span>
+                    <div class="accordion-body">
+                        <ul class="settlement-list" id="settlementListHKD">
+                            <li style="color:#B5A89A; text-align:center;">未有 HKD 帳單</li>
+                        </ul>
+                        <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（HKD 待結）：</div>
+                        <div class="member-spend-grid" id="memberSpendHKD"></div>
                     </div>
-                    <ul class="settlement-list" id="settlementListKRW">
-                        <li style="color:#B5A89A; text-align:center;">未有 KRW 帳單</li>
-                    </ul>
-                    <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（KRW 待結）：</div>
-                    <div class="member-spend-grid" id="memberSpendKRW"></div>
                 </div>
-            </div>
 
-            <!-- ===== 港幣總結 ===== -->
-            <div class="hkd-summary-box" id="hkdSummaryBox">
-                <div class="hkd-summary-title">🧾 港幣總結（所有貨幣折合 HKD）</div>
-                <div class="hkd-summary-row">
-                    <span class="label">🇭🇰 HKD 開支</span>
-                    <span class="value" id="summaryHKD">HK$0.00</span>
+                <div class="currency-settlement-block cny-block" id="cnyBlock">
+                    <div class="accordion-header" onclick="toggleAccordion('cnyBlock')">
+                        <h4>🇨🇳 人民幣 (CNY) <span class="arrow-icon">▼</span></h4>
+                        <div class="total-summary">待結算: <strong id="totalSpendCNY" style="color:#E07A5F;">¥0.00</strong></div>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="rate-config-row" style="background:#FFFBF5;border-radius:10px;padding:6px 10px;margin-bottom:8px;">
+                            <span>💱 1 CNY = <strong id="cnyRateLabel">1.08</strong> HKD（即時套用）</span>
+                            <span id="cnyToHkdTotal" style="font-weight:700;color:#3D405B;">≈ HK$0.00</span>
+                        </div>
+                        <ul class="settlement-list" id="settlementListCNY">
+                            <li style="color:#B5A89A; text-align:center;">未有 CNY 帳單</li>
+                        </ul>
+                        <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（CNY 待結）：</div>
+                        <div class="member-spend-grid" id="memberSpendCNY"></div>
+                    </div>
                 </div>
-                <div class="hkd-summary-row">
-                    <span class="label">🇨🇳 CNY 開支</span>
-                    <span class="value" id="summaryCNY">HK$0.00 <small id="summaryCNYDetail"></small></span>
-                </div>
-                <div class="hkd-summary-row">
-                    <span class="label">🇰🇷 KRW 開支</span>
-                    <span class="value" id="summaryKRW">HK$0.00 <small id="summaryKRWDetail"></small></span>
-                </div>
-                <div class="hkd-summary-total">
-                    <span class="total-label">💵 總開支（折合 HKD）</span>
-                    <span class="total-value" id="summaryTotalHKD">HK$0.00</span>
-                </div>
-                <div style="font-size:0.7rem; color:#B5C7E0; margin-top:8px; text-align:right;" id="summaryRateNote"></div>
-            </div>
 
-            <div class="btn-group-action">
-                <button type="button" class="btn-whatsapp" id="whatsappBtn">📲 WhatsApp 結算單</button>
-                <button type="button" class="btn-export" id="exportBtn">📥 備份</button>
+                <div class="currency-settlement-block krw-block" id="krwBlock">
+                    <div class="accordion-header" onclick="toggleAccordion('krwBlock')">
+                        <h4>🇰🇷 韓圜 (KRW) <span class="arrow-icon">▼</span></h4>
+                        <div class="total-summary">待結算: <strong id="totalSpendKRW" style="color:#6096BA;">₩0</strong></div>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="rate-config-row" style="background:#F0F4F8;border-radius:10px;padding:6px 10px;margin-bottom:8px;">
+                            <span>💱 1 KRW = <strong id="krwRateLabel">0.0058</strong> HKD（即時套用）</span>
+                            <span id="krwToHkdTotal" style="font-weight:700;color:#3D405B;">≈ HK$0.00</span>
+                        </div>
+                        <ul class="settlement-list" id="settlementListKRW">
+                            <li style="color:#B5A89A; text-align:center;">未有 KRW 帳單</li>
+                        </ul>
+                        <div style="font-size:0.72rem; color:#8A7A6A; margin-top:6px;">👥 兩大組合實際付款（KRW 待結）：</div>
+                        <div class="member-spend-grid" id="memberSpendKRW"></div>
+                    </div>
+                </div>
+
+                <!-- 港幣總結 -->
+                <div class="hkd-summary-box" id="hkdSummaryBox">
+                    <div class="hkd-summary-title">🧾 港幣總結（所有貨幣折合 HKD）</div>
+                    <div class="hkd-summary-row">
+                        <span class="label">🇭🇰 HKD 開支</span>
+                        <span class="value" id="summaryHKD">HK$0.00</span>
+                    </div>
+                    <div class="hkd-summary-row">
+                        <span class="label">🇨🇳 CNY 開支</span>
+                        <span class="value" id="summaryCNY">HK$0.00 <small id="summaryCNYDetail"></small></span>
+                    </div>
+                    <div class="hkd-summary-row">
+                        <span class="label">🇰🇷 KRW 開支</span>
+                        <span class="value" id="summaryKRW">HK$0.00 <small id="summaryKRWDetail"></small></span>
+                    </div>
+                    <div class="hkd-summary-total">
+                        <span class="total-label">💵 總開支（折合 HKD）</span>
+                        <span class="total-value" id="summaryTotalHKD">HK$0.00</span>
+                    </div>
+                    <div style="font-size:0.7rem; color:#B5C7E0; margin-top:8px; text-align:right;" id="summaryRateNote"></div>
+                </div>
+
+                <div class="btn-group-action">
+                    <button type="button" class="btn-whatsapp" id="whatsappBtn">📲 WhatsApp 結算單</button>
+                    <button type="button" class="btn-export" id="exportBtn">📥 備份</button>
+                </div>
+
             </div>
         </div>
 
@@ -1407,7 +1374,6 @@
                 msg += `-----------------------------\n`;
             });
 
-            // 港幣總結
             const totals = { HKD: 0, CNY: 0, KRW: 0 };
             allBills.forEach(b => {
                 if (b.isSettled) return;
