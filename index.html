@@ -323,14 +323,49 @@
         .hkd-summary-row .label { color: #E8F0FA; }
         .hkd-summary-row .value { font-weight: 700; color: #fff; }
         .hkd-summary-row .value small { font-weight: 400; color: #B5C7E0; font-size: 0.7rem; margin-left: 4px; }
-        .hkd-summary-total {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 10px; padding-top: 10px;
+
+        /* 港幣總結：兩組結算結果 */
+        .family-settle-block {
+            margin-top: 10px;
+            padding-top: 10px;
             border-top: 2px solid rgba(242,204,143,0.6);
-            font-size: 0.95rem; font-weight: 700;
         }
-        .hkd-summary-total .total-label { color: #F2CC8F; }
-        .hkd-summary-total .total-value { font-size: 1.3rem; color: #FFE9A8; }
+        .family-settle-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #F2CC8F;
+            margin-bottom: 8px;
+        }
+        .family-settle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            padding: 4px 0;
+            color: #E8F0FA;
+        }
+        .family-settle-row .fam-name { font-weight: 600; }
+        .family-settle-row .fam-val { font-weight: 700; color: #fff; }
+        .family-settle-row .fam-val.positive { color: #7CFC9A; }
+        .family-settle-row .fam-val.negative { color: #FF9B85; }
+        .family-settle-result {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        .family-settle-result.clear { color: #7CFC9A; }
+        .family-settle-result.pay { color: #FFE9A8; }
+        .family-settle-result .pay-amount {
+            font-size: 1.35rem;
+            color: #FFE9A8;
+            display: inline-block;
+            margin: 0 4px;
+        }
 
         .btn-group-action { display: flex; gap: 8px; margin-top: 8px; }
         .btn-whatsapp {
@@ -630,25 +665,51 @@
                     </div>
                 </div>
 
-                <!-- 港幣總結 -->
+                <!-- 港幣總結（統一結算兩組） -->
                 <div class="hkd-summary-box" id="hkdSummaryBox">
-                    <div class="hkd-summary-title">🧾 港幣總結（所有貨幣折合 HKD）</div>
+                    <div class="hkd-summary-title">🧾 港幣總結（所有貨幣折合 HKD 後，A / N Family 互相結算）</div>
+
                     <div class="hkd-summary-row">
                         <span class="label">🇭🇰 HKD 開支</span>
                         <span class="value" id="summaryHKD">HK$0.00</span>
                     </div>
                     <div class="hkd-summary-row">
-                        <span class="label">🇨🇳 CNY 開支</span>
+                        <span class="label">🇨🇳 CNY 開支（折合）</span>
                         <span class="value" id="summaryCNY">HK$0.00 <small id="summaryCNYDetail"></small></span>
                     </div>
                     <div class="hkd-summary-row">
-                        <span class="label">🇰🇷 KRW 開支</span>
+                        <span class="label">🇰🇷 KRW 開支（折合）</span>
                         <span class="value" id="summaryKRW">HK$0.00 <small id="summaryKRWDetail"></small></span>
                     </div>
-                    <div class="hkd-summary-total">
-                        <span class="total-label">💵 總開支（折合 HKD）</span>
-                        <span class="total-value" id="summaryTotalHKD">HK$0.00</span>
+                    <div class="hkd-summary-row" style="border-top:2px solid rgba(242,204,143,0.6);margin-top:6px;padding-top:8px;">
+                        <span class="label" style="font-weight:700;color:#F2CC8F;">💵 總開支（折合 HKD）</span>
+                        <span class="value" id="summaryTotalHKD" style="color:#FFE9A8;font-size:1.05rem;">HK$0.00</span>
                     </div>
+
+                    <div class="family-settle-block">
+                        <div class="family-settle-title">👥 兩組分擔明細</div>
+                        <div class="family-settle-row">
+                            <span class="fam-name">🏠 A Family 應分擔</span>
+                            <span class="fam-val" id="aFamilyShare">HK$0.00</span>
+                        </div>
+                        <div class="family-settle-row">
+                            <span class="fam-name">🏠 A Family 實際俾咗</span>
+                            <span class="fam-val" id="aFamilyPaid">HK$0.00</span>
+                        </div>
+                        <div class="family-settle-row">
+                            <span class="fam-name">🏡 N Family 應分擔</span>
+                            <span class="fam-val" id="nFamilyShare">HK$0.00</span>
+                        </div>
+                        <div class="family-settle-row">
+                            <span class="fam-name">🏡 N Family 實際俾咗</span>
+                            <span class="fam-val" id="nFamilyPaid">HK$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="family-settle-result" id="familySettleResult">
+                        💡 未有未結清帳單
+                    </div>
+
                     <div style="font-size:0.7rem; color:#B5C7E0; margin-top:8px; text-align:right;" id="summaryRateNote"></div>
                 </div>
 
@@ -1244,25 +1305,79 @@
         }
 
         /* ============================================================
-           港幣總結（所有貨幣折合 HKD）
+           港幣總結：所有貨幣折合 HKD 後，A / N Family 互相結算
         ============================================================ */
         function renderHkdSummary() {
-            const totals = { HKD: 0, CNY: 0, KRW: 0 };
+            const totalsByCurr = { HKD: 0, CNY: 0, KRW: 0 };
+            let grandTotalHKD = 0;
 
-            allBills.forEach(b => {
-                if (b.isSettled) return;
+            // 兩組家庭嘅實際付款（折合 HKD）同應分擔（折合 HKD）
+            const familyPaid = { 'A Family': 0, 'N Family': 0 };
+            const familyShare = { 'A Family': 0, 'N Family': 0 };
+
+            const unSettled = allBills.filter(b => !b.isSettled);
+
+            unSettled.forEach(b => {
                 const curr = b.currency || 'HKD';
-                if (totals[curr] !== undefined) {
-                    totals[curr] += toHKD(b.amount, curr);
+                const billHKD = toHKD(b.amount, curr);
+
+                if (totalsByCurr[curr] !== undefined) totalsByCurr[curr] += billHKD;
+                grandTotalHKD += billHKD;
+
+                const payerAccount = getAccount(b.payer);
+                if (familyPaid[payerAccount] !== undefined) {
+                    familyPaid[payerAccount] += billHKD;
                 }
+
+                // 每位參與人平均分擔（折合 HKD）
+                const sharePerPersonHKD = billHKD / b.participants.length;
+                b.participants.forEach(p => {
+                    const acc = getAccount(p);
+                    if (familyShare[acc] !== undefined) {
+                        familyShare[acc] += sharePerPersonHKD;
+                    }
+                });
             });
 
-            const totalHKD = totals.HKD + totals.CNY + totals.KRW;
+            // 顯示三種貨幣折合 HKD 明細
+            $('summaryHKD').textContent = `HK$ ${totalsByCurr.HKD.toFixed(2)}`;
+            $('summaryCNY').innerHTML = `HK$ ${totalsByCurr.CNY.toFixed(2)} <small>（1 CNY = ${getCnyRate()} HKD）</small>`;
+            $('summaryKRW').innerHTML = `HK$ ${totalsByCurr.KRW.toFixed(2)} <small>（1 KRW = ${getKrwRate()} HKD）</small>`;
+            $('summaryTotalHKD').textContent = `HK$ ${grandTotalHKD.toFixed(2)}`;
 
-            $('summaryHKD').textContent = `HK$ ${totals.HKD.toFixed(2)}`;
-            $('summaryCNY').innerHTML = `HK$ ${totals.CNY.toFixed(2)} <small id="summaryCNYDetail">（1 CNY = ${getCnyRate()} HKD）</small>`;
-            $('summaryKRW').innerHTML = `HK$ ${totals.KRW.toFixed(2)} <small id="summaryKRWDetail">（1 KRW = ${getKrwRate()} HKD）</small>`;
-            $('summaryTotalHKD').textContent = `HK$ ${totalHKD.toFixed(2)}`;
+            // 顯示兩組分擔明細
+            $('aFamilyShare').textContent = `HK$ ${familyShare['A Family'].toFixed(2)}`;
+            $('aFamilyPaid').textContent = `HK$ ${familyPaid['A Family'].toFixed(2)}`;
+            $('nFamilyShare').textContent = `HK$ ${familyShare['N Family'].toFixed(2)}`;
+            $('nFamilyPaid').textContent = `HK$ ${familyPaid['N Family'].toFixed(2)}`;
+
+            // 計出邊個要俾邊個
+            const balance = {
+                'A Family': familyPaid['A Family'] - familyShare['A Family'],
+                'N Family': familyPaid['N Family'] - familyShare['N Family']
+            };
+
+            const resultEl = $('familySettleResult');
+            const EPS = 0.01;
+
+            if (unSettled.length === 0) {
+                resultEl.className = 'family-settle-result clear';
+                resultEl.innerHTML = '💡 未有未結清帳單';
+            } else if (Math.abs(balance['A Family']) < EPS && Math.abs(balance['N Family']) < EPS) {
+                resultEl.className = 'family-settle-result clear';
+                resultEl.innerHTML = '🎉 兩組數已清，冇拖冇欠！';
+            } else if (balance['A Family'] < -EPS) {
+                // A Family 俾多咗 → N Family 要俾 A Family
+                const amt = -balance['A Family'];
+                resultEl.className = 'family-settle-result pay';
+                resultEl.innerHTML = `🏡 <strong>N Family</strong> 要俾 🏠 <strong>A Family</strong><br><span class="pay-amount">HK$ ${amt.toFixed(2)}</span>`;
+            } else if (balance['N Family'] < -EPS) {
+                // N Family 俾多咗 → A Family 要俾 N Family
+                const amt = -balance['N Family'];
+                resultEl.className = 'family-settle-result pay';
+                resultEl.innerHTML = `🏠 <strong>A Family</strong> 要俾 🏡 <strong>N Family</strong><br><span class="pay-amount">HK$ ${amt.toFixed(2)}</span>`;
+            }
+
             $('summaryRateNote').textContent = `匯率：1 CNY = ${getCnyRate()} HKD ｜ 1 KRW = ${getKrwRate()} HKD（只計未結清帳單）`;
         }
 
@@ -1374,18 +1489,48 @@
                 msg += `-----------------------------\n`;
             });
 
-            const totals = { HKD: 0, CNY: 0, KRW: 0 };
-            allBills.forEach(b => {
-                if (b.isSettled) return;
+            // 港幣總結：統一結算
+            const totalsByCurr = { HKD: 0, CNY: 0, KRW: 0 };
+            let grandTotalHKD = 0;
+            const familyPaid = { 'A Family': 0, 'N Family': 0 };
+            const familyShare = { 'A Family': 0, 'N Family': 0 };
+
+            allBills.filter(b => !b.isSettled).forEach(b => {
                 const curr = b.currency || 'HKD';
-                if (totals[curr] !== undefined) totals[curr] += toHKD(b.amount, curr);
+                const billHKD = toHKD(b.amount, curr);
+                if (totalsByCurr[curr] !== undefined) totalsByCurr[curr] += billHKD;
+                grandTotalHKD += billHKD;
+                const payerAccount = getAccount(b.payer);
+                if (familyPaid[payerAccount] !== undefined) familyPaid[payerAccount] += billHKD;
+                const sharePerPersonHKD = billHKD / b.participants.length;
+                b.participants.forEach(p => {
+                    const acc = getAccount(p);
+                    if (familyShare[acc] !== undefined) familyShare[acc] += sharePerPersonHKD;
+                });
             });
-            const totalHKD = totals.HKD + totals.CNY + totals.KRW;
-            msg += `🧾 *港幣總結（所有貨幣折合 HKD）*\n`;
-            msg += `└ HKD 開支: HK$${totals.HKD.toFixed(2)}\n`;
-            msg += `└ CNY 開支: HK$${totals.CNY.toFixed(2)}（1 CNY = ${getCnyRate()} HKD）\n`;
-            msg += `└ KRW 開支: HK$${totals.KRW.toFixed(2)}（1 KRW = ${getKrwRate()} HKD）\n`;
-            msg += `└ *總開支: HK$${totalHKD.toFixed(2)}*\n`;
+
+            msg += `🧾 *港幣總結（所有貨幣折合 HKD 後互相結算）*\n`;
+            msg += `└ HKD 開支: HK$${totalsByCurr.HKD.toFixed(2)}\n`;
+            msg += `└ CNY 開支: HK$${totalsByCurr.CNY.toFixed(2)}（1 CNY = ${getCnyRate()} HKD）\n`;
+            msg += `└ KRW 開支: HK$${totalsByCurr.KRW.toFixed(2)}（1 KRW = ${getKrwRate()} HKD）\n`;
+            msg += `└ *總開支: HK$${grandTotalHKD.toFixed(2)}*\n`;
+            msg += `└ 🏠 A Family 應分擔: HK$${familyShare['A Family'].toFixed(2)}\n`;
+            msg += `└ 🏠 A Family 實際俾咗: HK$${familyPaid['A Family'].toFixed(2)}\n`;
+            msg += `└ 🏡 N Family 應分擔: HK$${familyShare['N Family'].toFixed(2)}\n`;
+            msg += `└ 🏡 N Family 實際俾咗: HK$${familyPaid['N Family'].toFixed(2)}\n`;
+
+            const balance = {
+                'A Family': familyPaid['A Family'] - familyShare['A Family'],
+                'N Family': familyPaid['N Family'] - familyShare['N Family']
+            };
+            const EPS = 0.01;
+            if (Math.abs(balance['A Family']) < EPS && Math.abs(balance['N Family']) < EPS) {
+                msg += `└ 🎉 兩組數已清！\n`;
+            } else if (balance['A Family'] < -EPS) {
+                msg += `└ 👉 *N Family 要俾 A Family*: HK$${(-balance['A Family']).toFixed(2)}\n`;
+            } else if (balance['N Family'] < -EPS) {
+                msg += `└ 👉 *A Family 要俾 N Family*: HK$${(-balance['N Family']).toFixed(2)}\n`;
+            }
             msg += `-----------------------------\n`;
             msg += `💱 匯率: 1 CNY = ${getCnyRate()} HKD ｜ 1 KRW = ${getKrwRate()} HKD`;
 
