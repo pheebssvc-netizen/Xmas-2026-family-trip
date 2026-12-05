@@ -120,6 +120,26 @@
         .status-dot.offline { background: #F39C12; box-shadow: 0 0 6px rgba(243,156,18,0.5); }
         .status-label { font-size: 0.72rem; color: #8A7A6A; font-weight: normal; }
 
+        /* ========== 可收合卡片 ========== */
+        .collapsible-card .card-header {
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; user-select: none;
+            margin: 0 0 0 0; padding: 0;
+        }
+        .collapsible-card .card-header h3 {
+            margin: 0;
+        }
+        .collapsible-card .card-toggle-icon {
+            font-size: 0.8rem; color: #8A7A6A; transition: transform 0.2s ease;
+            margin-left: 6px;
+        }
+        .collapsible-card.open .card-toggle-icon { transform: rotate(180deg); }
+        .collapsible-card .card-body {
+            display: none;
+            margin-top: 12px;
+        }
+        .collapsible-card.open .card-body { display: block; }
+
         /* ========== 表單 ========== */
         .form-row-group { display: flex; gap: 8px; }
         .form-row-group .form-row { flex: 1; margin-bottom: 10px; }
@@ -351,6 +371,22 @@
         .filter-bar .filter-btn.active { background: #E07A5F; color: #fff; border-color: #E07A5F; }
         .empty-state { text-align: center; padding: 20px 0; color: #B5A89A; font-size: 0.85rem; }
 
+        .btn-clear-all {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 9px;
+            border-radius: 20px;
+            border: 1.5px solid #E74C3C;
+            background: #fff;
+            color: #E74C3C;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-clear-all:active { background: #FDEDEC; }
+
         #toast {
             position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
             background: rgba(45,36,26,0.9); color: #fff; padding: 8px 18px; border-radius: 20px;
@@ -379,13 +415,13 @@
         <div class="xmas-tree2">🎄</div>
         <div class="header-content">
             <h1>🎄 又到聖誕 🎅</h1>
-            <div class="countdown" id="countdown">❄️ 公數袋 · 7人同行 ❄️</div>
+            <div class="countdown" id="countdown">❄️ 公數袋  ❄️</div>
             <div class="header-divider">
                 <span class="dot"></span>
                 <span class="line"></span>
                 <span class="dot"></span>
             </div>
-            <div class="sub">A Family · N Family ｜ HKD · CNY · KRW</div>
+            <div class="sub">上海 • 首爾｜ HKD · CNY · KRW</div>
         </div>
     </header>
 
@@ -474,44 +510,47 @@
             </form>
         </div>
 
-        <!-- 2. 兌換率 & 計算機 -->
-        <div class="bill-card">
-            <h3>💱 兌換率 & 計算機</h3>
-
-            <div class="rate-config-box">
-                <div class="rate-title">⚙️ 兌換率設定（結算時即時套用）</div>
-                <div class="rate-config-row">
-                    <span>🇨🇳 1 CNY =</span>
-                    <span><input type="number" id="cnyToHkdRate" value="1.08" step="0.01" /> HKD</span>
-                </div>
-                <div class="rate-config-row">
-                    <span>🇰🇷 1 KRW =</span>
-                    <span><input type="number" id="krwToHkdRate" value="0.0058" step="0.0001" /> HKD</span>
-                </div>
-                <div class="rate-config-row">
-                    <span>🇭🇰 1 HKD =</span>
-                    <span><strong>1.00 HKD</strong></span>
-                </div>
+        <!-- 2. 兌換率 & 計算機（可收合卡片） -->
+        <div class="bill-card collapsible-card open" id="rateCard">
+            <div class="card-header" onclick="toggleCard('rateCard')">
+                <h3>💱 兌換率 & 計算機 <span class="card-toggle-icon">▼</span></h3>
             </div>
-
-            <div class="rate-config-box">
-                <div class="rate-title">🧮 即時兌換計算機（約 = HKD）</div>
-                <div class="form-row-group">
-                    <div class="form-row">
-                        <label>輸入金額</label>
-                        <input type="number" id="convAmount" placeholder="0.00" step="0.01" style="width:100%;padding:8px 12px;border-radius:20px;border:1.5px solid #EDE7E0;font-size:0.95rem;background:#fff;outline:none;" />
+            <div class="card-body">
+                <div class="rate-config-box">
+                    <div class="rate-title">⚙️ 兌換率設定（結算時即時套用）</div>
+                    <div class="rate-config-row">
+                        <span>🇨🇳 1 CNY =</span>
+                        <span><input type="number" id="cnyToHkdRate" value="1.08" step="0.01" /> HKD</span>
                     </div>
-                    <div class="form-row">
-                        <label>由貨幣</label>
-                        <div class="currency-pills" id="convCurrencyPills">
-                            <button type="button" class="currency-btn active" data-convcurr="HKD">HKD</button>
-                            <button type="button" class="currency-btn" data-convcurr="CNY">CNY</button>
-                            <button type="button" class="currency-btn" data-convcurr="KRW">KRW</button>
+                    <div class="rate-config-row">
+                        <span>🇰🇷 1 KRW =</span>
+                        <span><input type="number" id="krwToHkdRate" value="0.0058" step="0.0001" /> HKD</span>
+                    </div>
+                    <div class="rate-config-row">
+                        <span>🇭🇰 1 HKD =</span>
+                        <span><strong>1.00 HKD</strong></span>
+                    </div>
+                </div>
+
+                <div class="rate-config-box">
+                    <div class="rate-title">🧮 即時兌換計算機（約 = HKD）</div>
+                    <div class="form-row-group">
+                        <div class="form-row">
+                            <label>輸入金額</label>
+                            <input type="number" id="convAmount" placeholder="0.00" step="0.01" style="width:100%;padding:8px 12px;border-radius:20px;border:1.5px solid #EDE7E0;font-size:0.95rem;background:#fff;outline:none;" />
+                        </div>
+                        <div class="form-row">
+                            <label>由貨幣</label>
+                            <div class="currency-pills" id="convCurrencyPills">
+                                <button type="button" class="currency-btn active" data-convcurr="HKD">HKD</button>
+                                <button type="button" class="currency-btn" data-convcurr="CNY">CNY</button>
+                                <button type="button" class="currency-btn" data-convcurr="KRW">KRW</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="convert-hint" id="convResult" style="font-size:0.9rem;padding:10px 12px;">
-                    💡 輸入金額後即時顯示約等於 HKD 幾多
+                    <div class="convert-hint" id="convResult" style="font-size:0.9rem;padding:10px 12px;">
+                        💡 輸入金額後即時顯示約等於 HKD 幾多
+                    </div>
                 </div>
             </div>
         </div>
@@ -582,17 +621,21 @@
             </div>
         </div>
 
-        <!-- 4. 開支結構分析 -->
-        <div class="bill-card">
-            <h3>📈 開支結構</h3>
-            <div class="account-selector" id="accountSelector">
-                <button type="button" class="acc-btn active" data-acc="ALL">🌐 全體總覽</button>
-                <button type="button" class="acc-btn" data-acc="A Family">🏠 A Family</button>
-                <button type="button" class="acc-btn" data-acc="N Family">🏡 N Family</button>
+        <!-- 4. 開支結構分析（可收合卡片） -->
+        <div class="bill-card collapsible-card open" id="structureCard">
+            <div class="card-header" onclick="toggleCard('structureCard')">
+                <h3>📈 開支結構 <span class="card-toggle-icon">▼</span></h3>
             </div>
-            <div class="cat-progress-container" id="catProgressContainer">
-                <div class="cat-progress-bar" id="catProgressBar"></div>
-                <div class="structure-list" id="structureList"></div>
+            <div class="card-body">
+                <div class="account-selector" id="accountSelector">
+                    <button type="button" class="acc-btn active" data-acc="ALL">🌐 全體總覽</button>
+                    <button type="button" class="acc-btn" data-acc="A Family">🏠 A Family</button>
+                    <button type="button" class="acc-btn" data-acc="N Family">🏡 N Family</button>
+                </div>
+                <div class="cat-progress-container" id="catProgressContainer">
+                    <div class="cat-progress-bar" id="catProgressBar"></div>
+                    <div class="structure-list" id="structureList"></div>
+                </div>
             </div>
         </div>
 
@@ -611,6 +654,7 @@
             <div id="billList">
                 <div class="empty-state">📭 未有消費記錄</div>
             </div>
+            <button type="button" class="btn-clear-all" id="clearAllBtn">🗑️ 清除所有消費記錄</button>
         </div>
 
     </div>
@@ -636,7 +680,6 @@
         /* ============================================================
            設定區
         ============================================================ */
-        // 7 位參與人（任意組合）
         const MEMBERS = ['A_DAD', 'A_MUM', 'A_BRO', 'A_SIS', 'N_DAD', 'N_MUM', 'N_SIS'];
         const MEMBER_AVATARS = {
             A_DAD: '👨 A爸',
@@ -651,14 +694,12 @@
         // 付款人只有 4 個
         const PAYERS = ['A_DAD', 'A_MUM', 'N_DAD', 'N_MUM'];
 
-        // 結算組合只有兩組
         const ACCOUNTS = ['A Family', 'N Family'];
         const ACCOUNT_AVATARS = {
             'A Family': '🏠 A Family',
             'N Family': '🏡 N Family'
         };
 
-        // 個人 → 所屬家庭
         function getAccount(member) {
             if (member.startsWith('A_')) return 'A Family';
             if (member.startsWith('N_')) return 'N Family';
@@ -722,6 +763,19 @@
         const convertHint = $('convertHint');
 
         /* ============================================================
+           可收合卡片
+        ============================================================ */
+        function toggleCard(cardId) {
+            const card = $(cardId);
+            if (card) card.classList.toggle('open');
+        }
+
+        function toggleAccordion(blockId) {
+            const block = $(blockId);
+            if (block) block.classList.toggle('open');
+        }
+
+        /* ============================================================
            匯率工具
         ============================================================ */
         function getCnyRate() {
@@ -783,11 +837,6 @@
             } else {
                 convertHint.innerHTML = `🧮 <strong>₩${amt.toFixed(0)}</strong> × ${getKrwRate()} ≈ <strong>HK$ ${hkd.toFixed(2)}</strong>`;
             }
-        }
-
-        function toggleAccordion(blockId) {
-            const block = $(blockId);
-            if (block) block.classList.toggle('open');
         }
 
         function showToast(msg, duration = 2000) {
@@ -859,6 +908,7 @@
             billForm.addEventListener('submit', handleAddOrUpdateBill);
             whatsappBtn.addEventListener('click', sendWhatsAppSummary);
             exportBtn.addEventListener('click', exportJSONBackup);
+            $('clearAllBtn').addEventListener('click', clearAllBills);
         }
 
         function updateSelectAllText() {
@@ -1387,6 +1437,36 @@
             }
             renderAll();
             showToast('🗑️ 已刪除');
+        }
+
+        /* ============================================================
+           清除所有消費記錄
+        ============================================================ */
+        function clearAllBills() {
+            if (allBills.length === 0) {
+                showToast('📭 已經冇任何消費記錄');
+                return;
+            }
+            if (!confirm('⚠️ 確定清除所有消費記錄？\n\n呢個動作會刪除 Firebase 上嘅所有帳單同本地未同步記錄，無法復原。')) {
+                return;
+            }
+            if (!confirm('🛑 最後確認：真係要清除所有消費記錄？')) {
+                return;
+            }
+
+            // 清除 Firebase 上所有 trip-bills
+            db.ref('trip-bills').remove().catch(err => {
+                console.warn('清除 Firebase 失敗', err);
+                showToast('⚠️ Firebase 清除失敗，請檢查網絡');
+            });
+
+            // 清除本地 pending
+            localStorage.removeItem('pendingBills');
+
+            // 清空本地陣列並重新渲染
+            allBills = [];
+            renderAll();
+            showToast('🗑️ 已清除所有消費記錄');
         }
 
         /* ============================================================
