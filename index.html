@@ -1351,11 +1351,9 @@
             $('nFamilyShare').textContent = `HK$ ${familyShare['N Family'].toFixed(2)}`;
             $('nFamilyPaid').textContent = `HK$ ${familyPaid['N Family'].toFixed(2)}`;
 
-            // 計出邊個要俾邊個
-            const balance = {
-                'A Family': familyPaid['A Family'] - familyShare['A Family'],
-                'N Family': familyPaid['N Family'] - familyShare['N Family']
-            };
+            // 計出邊個要俾邊個（正數代表墊多咗，負數代表俾少咗）
+            const balanceA = familyPaid['A Family'] - familyShare['A Family'];
+            const balanceN = familyPaid['N Family'] - familyShare['N Family'];
 
             const resultEl = $('familySettleResult');
             const EPS = 0.01;
@@ -1363,19 +1361,21 @@
             if (unSettled.length === 0) {
                 resultEl.className = 'family-settle-result clear';
                 resultEl.innerHTML = '💡 未有未結清帳單';
-            } else if (Math.abs(balance['A Family']) < EPS && Math.abs(balance['N Family']) < EPS) {
+            } else if (Math.abs(balanceA) < EPS && Math.abs(balanceN) < EPS) {
                 resultEl.className = 'family-settle-result clear';
                 resultEl.innerHTML = '🎉 兩組數已清，冇拖冇欠！';
-            } else if (balance['A Family'] < -EPS) {
-                // A Family 俾多咗 → N Family 要俾 A Family
-                const amt = -balance['A Family'];
-                resultEl.className = 'family-settle-result pay';
-                resultEl.innerHTML = `🏡 <strong>N Family</strong> 要俾 🏠 <strong>A Family</strong><br><span class="pay-amount">HK$ ${amt.toFixed(2)}</span>`;
-            } else if (balance['N Family'] < -EPS) {
-                // N Family 俾多咗 → A Family 要俾 N Family
-                const amt = -balance['N Family'];
+            } else if (balanceA < -EPS) {
+                // balanceA 係負數，代表 A Family 實際俾咗 < 應分擔（即係 A Family 俾少咗 / 欠錢）
+                // 所以 A Family 要俾 N Family
+                const amt = -balanceA;
                 resultEl.className = 'family-settle-result pay';
                 resultEl.innerHTML = `🏠 <strong>A Family</strong> 要俾 🏡 <strong>N Family</strong><br><span class="pay-amount">HK$ ${amt.toFixed(2)}</span>`;
+            } else if (balanceN < -EPS) {
+                // balanceN 係負數，代表 N Family 實際俾咗 < 應分擔（即係 N Family 俾少咗 / 欠錢）
+                // 所以 N Family 要俾 A Family
+                const amt = -balanceN;
+                resultEl.className = 'family-settle-result pay';
+                resultEl.innerHTML = `🏡 <strong>N Family</strong> 要俾 🏠 <strong>A Family</strong><br><span class="pay-amount">HK$ ${amt.toFixed(2)}</span>`;
             }
 
             $('summaryRateNote').textContent = `匯率：1 CNY = ${getCnyRate()} HKD ｜ 1 KRW = ${getKrwRate()} HKD（只計未結清帳單）`;
@@ -1519,17 +1519,16 @@
             msg += `└ 🏡 N Family 應分擔: HK$${familyShare['N Family'].toFixed(2)}\n`;
             msg += `└ 🏡 N Family 實際俾咗: HK$${familyPaid['N Family'].toFixed(2)}\n`;
 
-            const balance = {
-                'A Family': familyPaid['A Family'] - familyShare['A Family'],
-                'N Family': familyPaid['N Family'] - familyShare['N Family']
-            };
+            const balanceA = familyPaid['A Family'] - familyShare['A Family'];
+            const balanceN = familyPaid['N Family'] - familyShare['N Family'];
             const EPS = 0.01;
-            if (Math.abs(balance['A Family']) < EPS && Math.abs(balance['N Family']) < EPS) {
+
+            if (Math.abs(balanceA) < EPS && Math.abs(balanceN) < EPS) {
                 msg += `└ 🎉 兩組數已清！\n`;
-            } else if (balance['A Family'] < -EPS) {
-                msg += `└ 👉 *N Family 要俾 A Family*: HK$${(-balance['A Family']).toFixed(2)}\n`;
-            } else if (balance['N Family'] < -EPS) {
-                msg += `└ 👉 *A Family 要俾 N Family*: HK$${(-balance['N Family']).toFixed(2)}\n`;
+            } else if (balanceA < -EPS) {
+                msg += `└ 👉 *A Family 要俾 N Family*: HK$ ${(-balanceA).toFixed(2)}\n`;
+            } else if (balanceN < -EPS) {
+                msg += `└ 👉 *N Family 要俾 A Family*: HK$ ${(-balanceN).toFixed(2)}\n`;
             }
             msg += `-----------------------------\n`;
             msg += `💱 匯率: 1 CNY = ${getCnyRate()} HKD ｜ 1 KRW = ${getKrwRate()} HKD`;
